@@ -1,9 +1,19 @@
 @echo off
-rem Builds a double-clickable Reclaim for Windows: setup\Reclaim.exe
-rem It is a portable executable you can copy anywhere; no installer is needed.
-rem Needs Python 3.10 or newer from python.org (tick "Add python.exe to PATH" when installing).
+rem Build the portable app and the Windows setup wizard.
+rem Pass "installer" to package the existing setup\Reclaim.exe only.
 setlocal
 cd /d "%~dp0"
+rem Use the Windows PowerShell modules even when called from PowerShell 7.
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
+
+if not defined ISCC if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+if not defined ISCC if exist "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" set "ISCC=%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"
+if not defined ISCC for %%I in (ISCC.exe) do set "ISCC=%%~$PATH:I"
+if not exist "%ISCC%" (
+  echo Install Inno Setup 6.7 or later, or set ISCC to the full path of ISCC.exe.
+  exit /b 1
+)
+if /i "%~1"=="installer" goto :installer
 
 where python >nul 2>nul
 if errorlevel 1 (
@@ -31,7 +41,12 @@ python -m PyInstaller --noconfirm --clean --onefile --distpath setup --windowed 
 
 echo.
 powershell -NoProfile -Command "(Get-FileHash setup/Reclaim.exe).Hash.ToLower() + '  Reclaim.exe' | Set-Content setup/Reclaim.exe.sha256 -Encoding ascii" || goto :fail
-echo Done. Open setup\Reclaim.exe
+
+:installer
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; if ((Get-FileHash setup/Reclaim.exe).Hash -ne (Get-Content setup/Reclaim.exe.sha256).Split(' ')[0]) { throw 'Reclaim.exe checksum mismatch' }" || goto :fail
+"%ISCC%" "setup\Reclaim.iss" || goto :fail
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; (Get-FileHash setup/ReclaimSetup.exe).Hash.ToLower() + '  ReclaimSetup.exe' | Set-Content setup/ReclaimSetup.exe.sha256 -Encoding ascii" || goto :fail
+echo Done. Run setup\ReclaimSetup.exe to install Reclaim.
 exit /b 0
 
 :fail

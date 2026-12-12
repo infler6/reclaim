@@ -1,5 +1,32 @@
 # Windows preview build
 
+## Build the installer
+
+Use [Inno Setup 6.7](https://jrsoftware.org/isdl.php) or later. The preview wizard was compiled with 6.7.4. The build looks for ISCC.exe in the standard Inno Setup 6 installation folders and on PATH. For a portable compiler, set `$env:ISCC` to its full executable path in PowerShell.
+
+From the repository root, choose one of these builds.
+
+| PowerShell command | Output |
+| --- | --- |
+| `.\build_windows.bat installer` | Verify the existing portable executable against its checksum and build `setup\ReclaimSetup.exe`. |
+| `.\build_windows.bat` | Rebuild icons, portable application, installer and SHA-256 files. Requires 64-bit Python 3.10+ on PATH and internet access for build dependencies. |
+
+The [wizard script](../setup/Reclaim.iss) embeds the [MIT License](../LICENSE.txt) and installs it in the application folder. The wizard requires interactive acceptance, so silent installation is disabled. The fixed AppId identifies Reclaim across upgrades. When updating the application version, update AppVersion in the wizard script and review the [dependency notices](licenses/NOTICE.txt).
+
+To check the installer hash in PowerShell, run the following from the repository root. The result should be `True`.
+
+```powershell
+(Get-FileHash .\setup\ReclaimSetup.exe).Hash -eq (Get-Content .\setup\ReclaimSetup.exe.sha256).Split(' ')[0]
+```
+
+## Installer verification
+
+On Windows, the wizard disabled **Next** until acceptance, disabled it again after declining and blocked silent installation. A test install to a separate folder produced byte-identical copies of Reclaim.exe and LICENSE.txt. After the downloaded test installer was deleted, the Start menu shortcut launched the installed app and it closed with exit code 0. Uninstall removed the program, shortcut and Windows Apps entry.
+
+![Reclaim wizard showing the MIT License before acceptance](setup-license.png)
+
+## Portable application
+
 Built for Windows x64 with CPython 3.12.16, PySide6 Essentials and Shiboken 6.12.1, and PyInstaller 6.22.3. The build uses the modular 0.1.0 source. The original archive is expanded here, with updated packaging and documentation.
 
 The executable opened a responsive main window twice. The first shutdown exceeded five seconds and the test process was stopped. The second launch was allowed to initialize and closed normally with exit code 0.

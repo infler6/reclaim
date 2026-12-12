@@ -1,0 +1,21 @@
+Reclaim for Windows
+
+The MIT License in LICENSE.txt covers Reclaim. The following bundled
+components have their own license terms.
+
+CPython 3.12.16, Python Software Foundation
+    Python.txt
+    https://www.python.org/
+
+Qt, PySide6 Essentials and Shiboken 6.12.1, The Qt Company and contributors
+    GNU Lesser General Public License version 3
+    LGPL-3.0-only.txt and GPL-3.0-only.txt
+    https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/
+    https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.12.1
+
+PyInstaller 6.22.3 bootloader, PyInstaller Development Team
+    PyInstaller.txt (including bootloader exception)
+    https://pyinstaller.org/
+
+The Windows installer was built with Inno Setup.
+    https://jrsoftware.org/isinfo.php
