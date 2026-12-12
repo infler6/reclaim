@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+*.spec
+/build/
+/dist/
+/reclaim-demo/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
