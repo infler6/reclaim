@@ -9,7 +9,6 @@ import pytest
 from tests.helpers import make_sources, sha
 from tests.uihelpers import fake_devices, get_app, pump, release, wait_until
 
-from reclaim.core.fsutil import human_size
 from reclaim.ui import dialogs
 from reclaim.ui.dialogs import OperationDialog
 from reclaim.ui.main_window import MainWindow
@@ -83,18 +82,25 @@ def dialog(monkeypatch):
     return drv
 
 
+def test_starts_on_storage_without_overview(env):
+    _, win, _ = env
+    assert win.current_key() == 'storage'
+    assert 'overview' not in win.pages
+    assert 'overview' not in win.sidebar.items
+
+
 # ----------------------------------------------------------------------------------- scanning
-def test_scan_through_the_interface_fills_results_and_overview(env):
-    state, win, world = env
-    scan(state)
+def test_scan_through_the_storage_page_fills_results(env):
+    state, win, _world = env
+    win.navigate("storage", animate=False)
+    win.pages["storage"].scan_btn.click()
+    assert win.current_key() == "scan"
+    assert wait_until(lambda: state.scan_state == "done")
     s = state.summary
     assert s.groups == 2 and s.redundant_files == 3
     results = win.pages["results"]
     assert results.model.total() == 2
     assert win.sidebar.items["results"].badge == "2"
-    win.navigate("overview", animate=False)
-    assert wait_until(lambda: win.pages["overview"].hero_value.text() != "—")
-    assert win.pages["overview"].hero_value.text() == human_size(s.recoverable_bytes)
 
 
 def test_storage_page_blocks_a_scan_when_sources_overlap(env):

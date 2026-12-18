@@ -21,9 +21,7 @@ The [portable build](setup/Reclaim.exe) also runs directly. Keep that file if yo
 
 **Preview limitation** — Windows tests found merge failures. Use disposable test folders while evaluating this version. See the [test results](docs/BUILD.md#known-limitations).
 
-1. Open **Storage** and choose two separate folders as A and B.
-2. Start a scan. Review identical files in **Results** and choose the copies to keep.
-3. Review the proposed changes before confirming. Use **Smart Merge** to combine files or **History** to inspect operations.
+To compare two locations, open **Storage**, select two folders or drives, and start a scan. Open **Results** to review duplicates. Use **Smart Merge** to combine files or **History** to inspect operations.
 
 Scanning reads files. Keep full verification enabled and permanent deletion disabled for the default safeguards. Windows stores app data under `%APPDATA%\Reclaim`.
 

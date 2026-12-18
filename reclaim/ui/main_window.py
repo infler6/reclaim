@@ -12,7 +12,6 @@ from . import icons
 from .motion import MotionStack
 from .pages.history import HistoryPage
 from .pages.merge import MergePage
-from .pages.overview import OverviewPage
 from .pages.results import ResultsPage
 from .pages.scan import ScanPage
 from .pages.settings import SettingsPage
@@ -22,7 +21,6 @@ from .theme import make_font, pal, qcolor, theme
 from .widgets import Button, IconLabel, ToastHost, label
 
 NAV = [
-    ("overview", "Overview", "overview"),
     ("storage", "Storage", "devices"),
     ("scan", "Scan", "scan"),
     ("results", "Results", "results"),
@@ -226,7 +224,7 @@ class MainWindow(QMainWindow):
         self.stack.set_style(state.settings.get("motion"))
 
         self.pages = {
-            "overview": OverviewPage(state), "storage": StoragePage(state), "scan": ScanPage(state),
+            "storage": StoragePage(state), "scan": ScanPage(state),
             "results": ResultsPage(state), "merge": MergePage(state), "history": HistoryPage(state),
             "settings": SettingsPage(state),
         }
@@ -243,7 +241,7 @@ class MainWindow(QMainWindow):
         for i, (key, text, _ic) in enumerate(NAV, start=1):
             sc = QShortcut(QKeySequence(f"Ctrl+{i}"), self)
             sc.activated.connect(lambda k=key: self.navigate(k))
-        self.navigate("overview", animate=False)
+        self.navigate("storage", animate=False)
         state.flush_startup_notes()
         self._restore_geometry()
 

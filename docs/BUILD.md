@@ -33,9 +33,11 @@ The executable opened a responsive main window twice. The first shutdown exceede
 
 ## Known limitations
 
-Use disposable test folders only. Windows testing with pytest 9.2.0 and Qt offscreen produced 131 passes, 5 skips and 21 failures. These include missing merge outputs, scan results, interface sizing and filename handling. The tests redirected trash operations to temporary storage. Real Recycle Bin behavior remains unverified.
+Use disposable test folders only. After the Overview update, a Windows run with pytest 9.2.0 and Qt offscreen produced 146 passes, 5 skips and 6 failures. The six checks also failed on the previous commit. They cover hidden folders, window sizing, and test filenames that Windows cannot create. The Overview fits at the minimum width in both themes. The all-page sizing check now stops at Storage.
 
-## Failed Windows tests
+An earlier run produced 131 passes, 5 skips and 21 failures, including missing merge outputs. Both runs redirected trash operations to temporary storage. Real Recycle Bin behavior remains unverified.
+
+## Failures in the earlier Windows run
 
 - `tests/test_phase2_engine.py::test_hidden_and_excluded_folders`
 - `tests/test_phase3_ui.py::test_merge_copy_through_the_interface`

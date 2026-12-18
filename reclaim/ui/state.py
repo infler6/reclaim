@@ -12,7 +12,6 @@ from typing import Optional
 
 from PySide6.QtCore import QObject, QTimer, Signal
 
-from ..core import analytics as analytics_mod
 from ..core import trash as trashlib
 from ..core.appdirs import hash_cache_path, history_db_path, scans_dir
 from ..core.control import Control
@@ -289,10 +288,6 @@ class AppState(QObject):
     @property
     def has_results(self) -> bool:
         return self.summary is not None
-
-    def analytics(self) -> analytics_mod.Analytics:
-        roots = self.scan_roots if self.has_results else None
-        return analytics_mod.compute(self.store if self.has_results else None, self.history, self.devices, roots)
 
     def decisions_changed(self) -> None:
         self.decisionsChanged.emit()

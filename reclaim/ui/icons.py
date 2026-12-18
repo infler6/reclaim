@@ -6,8 +6,6 @@ from PySide6.QtGui import QBrush, QColor, QGuiApplication, QIcon, QPainter, QPai
 from PySide6.QtSvg import QSvgRenderer
 
 _PATHS = {
-    "overview": '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>'
-                '<rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
     "devices": '<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6 13l2.1-7.1A2 2 0 0 1 10 4.5h4a2 2 0 0 1 1.9 1.4L18 13"/>'
                '<path d="M7 16.5h.01M10 16.5h.01"/>',
     "scan": '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
