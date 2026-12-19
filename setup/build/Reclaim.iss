@@ -17,12 +17,12 @@ DisableDirPage=no
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
 WizardStyle=modern
-SetupIconFile=..\assets\reclaim.ico
-WizardImageFile=..\assets\setup-panel.png
-WizardSmallImageFile=..\assets\reclaim.png
-LicenseFile=..\LICENSE.txt
+SetupIconFile=..\..\assets\reclaim.ico
+WizardImageFile=..\..\assets\setup-panel.png
+WizardSmallImageFile=..\..\assets\reclaim.png
+LicenseFile=..\..\LICENSE.txt
 UninstallDisplayIcon={app}\Reclaim.exe
-OutputDir=.
+OutputDir=..
 OutputBaseFilename=ReclaimSetup
 Compression=lzma2
 
@@ -37,8 +37,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [Files]
 Source: "Reclaim.exe"; DestDir: "{app}"; Flags: ignoreversion nocompression
-Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\docs\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
+Source: "..\..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\docs\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
 Name: "{userprograms}\Reclaim"; Filename: "{app}\Reclaim.exe"; WorkingDir: "{app}"; AppUserModelID: "reclaim.app"

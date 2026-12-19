@@ -11,12 +11,12 @@ From the repository root, choose one of these builds.
 | `.\build_windows.bat installer` | Verify the existing portable executable against its checksum and build `setup\ReclaimSetup.exe`. |
 | `.\build_windows.bat` | Rebuild icons, portable application, installer and SHA-256 files. Requires 64-bit Python 3.10+ on PATH and internet access for build dependencies. |
 
-The [wizard script](../setup/Reclaim.iss) embeds the [MIT License](../LICENSE.txt) and installs it in the application folder. The wizard requires interactive acceptance, so silent installation is disabled. The fixed AppId identifies Reclaim across upgrades. When updating the application version, update AppVersion in the wizard script and review the [dependency notices](licenses/NOTICE.txt).
+The [wizard script](../setup/build/Reclaim.iss) embeds the [MIT License](../LICENSE.txt) and installs it in the application folder. The wizard requires interactive acceptance, so silent installation is disabled. The fixed AppId identifies Reclaim across upgrades. When updating the application version, update AppVersion in the wizard script and review the [dependency notices](licenses/NOTICE.txt).
 
 To check the installer hash in PowerShell, run the following from the repository root. The result should be `True`.
 
 ```powershell
-(Get-FileHash .\setup\ReclaimSetup.exe).Hash -eq (Get-Content .\setup\ReclaimSetup.exe.sha256).Split(' ')[0]
+(Get-FileHash .\setup\ReclaimSetup.exe).Hash -eq (Get-Content .\setup\checksums\ReclaimSetup.exe.sha256).Split(' ')[0]
 ```
 
 ## Installer verification

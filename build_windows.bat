@@ -1,6 +1,6 @@
 @echo off
 rem Build the portable app and the Windows setup wizard.
-rem Pass "installer" to package the existing setup\Reclaim.exe only.
+rem Pass "installer" to package the existing setup\build\Reclaim.exe only.
 setlocal
 cd /d "%~dp0"
 rem Use the Windows PowerShell modules even when called from PowerShell 7.
@@ -30,7 +30,7 @@ python -m pip install --quiet -r requirements.txt pyinstaller || goto :fail
 python tools\make_icon.py || goto :fail
 
 rem Reclaim never uses the network, so the Qt parts that could are left out of the package.
-python -m PyInstaller --noconfirm --clean --onefile --distpath setup --windowed --name Reclaim --icon assets\reclaim.ico ^
+python -m PyInstaller --noconfirm --clean --onefile --distpath setup\build --windowed --name Reclaim --icon assets\reclaim.ico ^
   --exclude-module PySide6.QtNetwork --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick ^
   --exclude-module PySide6.QtQuickWidgets --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets ^
   --exclude-module PySide6.QtWebSockets --exclude-module PySide6.QtWebChannel --exclude-module PySide6.QtBluetooth ^
@@ -40,12 +40,12 @@ python -m PyInstaller --noconfirm --clean --onefile --distpath setup --windowed 
   main.py || goto :fail
 
 echo.
-powershell -NoProfile -Command "(Get-FileHash setup/Reclaim.exe).Hash.ToLower() + '  Reclaim.exe' | Set-Content setup/Reclaim.exe.sha256 -Encoding ascii" || goto :fail
+powershell -NoProfile -Command "(Get-FileHash setup/build/Reclaim.exe).Hash.ToLower() + '  Reclaim.exe' | Set-Content setup/build/Reclaim.exe.sha256 -Encoding ascii" || goto :fail
 
 :installer
-powershell -NoProfile -Command "$ErrorActionPreference='Stop'; if ((Get-FileHash setup/Reclaim.exe).Hash -ne (Get-Content setup/Reclaim.exe.sha256).Split(' ')[0]) { throw 'Reclaim.exe checksum mismatch' }" || goto :fail
-"%ISCC%" "setup\Reclaim.iss" || goto :fail
-powershell -NoProfile -Command "$ErrorActionPreference='Stop'; (Get-FileHash setup/ReclaimSetup.exe).Hash.ToLower() + '  ReclaimSetup.exe' | Set-Content setup/ReclaimSetup.exe.sha256 -Encoding ascii" || goto :fail
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; if ((Get-FileHash setup/build/Reclaim.exe).Hash -ne (Get-Content setup/build/Reclaim.exe.sha256).Split(' ')[0]) { throw 'Reclaim.exe checksum mismatch' }" || goto :fail
+"%ISCC%" "setup\build\Reclaim.iss" || goto :fail
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; (Get-FileHash setup/ReclaimSetup.exe).Hash.ToLower() + '  ReclaimSetup.exe' | Set-Content setup/checksums/ReclaimSetup.exe.sha256 -Encoding ascii" || goto :fail
 echo Done. Run setup\ReclaimSetup.exe to install Reclaim.
 exit /b 0
 

@@ -15,7 +15,7 @@ Download [ReclaimSetup.exe](setup/ReclaimSetup.exe) and double-click it. The wiz
 
 You can delete the downloaded `ReclaimSetup.exe` after installation. The shortcuts point to the installed `Reclaim.exe`. To uninstall, open **Settings → Apps → Installed apps → Reclaim → Uninstall**.
 
-The [portable build](setup/Reclaim.exe) also runs directly. Keep that file if you use it without installing.
+The [portable build](setup/build/Reclaim.exe) also runs directly. Keep that file if you use it without installing.
 
 ## First run
 
@@ -35,9 +35,10 @@ Reclaim/
 │   ├── core/               Scanning, SHA-256, SQLite, planning and execution
 │   └── ui/                 PySide6 windows, pages and shared state
 ├── setup/                  Windows wizard, portable application and checksums
+│   ├── README.md           Installation instructions
 │   ├── ReclaimSetup.exe    Installer
-│   ├── Reclaim.iss         Inno Setup script
-│   └── Reclaim.exe         Portable app and installer payload
+│   ├── build/             Setup script and portable app
+│   └── checksums/         Installer checksum
 ├── tests/                  Engine and interface tests
 ├── tools/                  Demo data, benchmark and icon utilities
 ├── .gitignore
